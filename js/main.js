@@ -16,7 +16,7 @@
     try { localStorage.setItem("pt-lang", lang); } catch (e) {}
   }
   $$(".lang-toggle button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
-  try { const saved = localStorage.getItem("pt-lang"); if (saved) setLang(saved); } catch (e) {}
+  setLang("both"); // both languages are always shown
 
   /* ───────── Mandala (gold, generated) ───────── */
   function mandalaSVG() {
@@ -95,7 +95,7 @@
   const canvas = $("#petals");
   const ctx = canvas.getContext("2d");
   const colors = ["#e88a96", "#d45d6c", "#f4b6bd", "#f29a12", "#f7c04a", "#b3243b", "#f9d4d8"];
-  let petals = [], cw = 0, ch = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), running = true;
+  let petals = [], cw = 0, ch = 0, dpr = Math.min(window.devicePixelRatio || 1, isSmall ? 1.5 : 2), running = true;
   function resize() {
     cw = window.innerWidth; ch = window.innerHeight;
     canvas.width = cw * dpr; canvas.height = ch * dpr;
@@ -118,7 +118,7 @@
       flip: Math.random() * Math.PI * 2
     };
   }
-  const ambientCount = reduceMotion ? 0 : isSmall ? 14 : 24;
+  const ambientCount = reduceMotion ? 0 : isSmall ? 10 : 22;
   function startAmbient() { for (let i = 0; i < ambientCount; i++) petals.push(makePetal(false)); }
   startAmbient();
   function burst(x, y, n) {
@@ -173,6 +173,7 @@
     const g = $("#ganpati").getBoundingClientRect();
     const cx = g.left + g.width / 2, cy = g.top + g.height / 2;
     intro.style.setProperty("--cx", cx + "px"); intro.style.setProperty("--cy", cy + "px");
+    if (!(window.CSS && CSS.registerProperty)) intro.classList.add("no-iris"); // older browsers: simple fade
     intro.classList.add("open");
     const r = $("#openBtn").getBoundingClientRect();
     burst(r.left + r.width / 2, r.top + r.height / 2, isSmall ? 60 : 90);
