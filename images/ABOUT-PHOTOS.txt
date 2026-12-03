@@ -1,0 +1,1 @@
+Photos used on the site. To replace one, save a new photo here with the SAME file name (see README.md).
